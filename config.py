@@ -1,0 +1,20 @@
+import os
+
+
+# Server settings
+SERVER_BIND_HOST = os.getenv("RDS_SERVER_BIND_HOST", "0.0.0.0")
+SERVER_CONNECT_HOST = os.getenv("RDS_SERVER_CONNECT_HOST", "127.0.0.1")
+SERVER_PORT = int(os.getenv("RDS_SERVER_PORT", "8080"))
+MAX_USERNAME_LENGTH = 32
+
+# Client streaming settings
+DEFAULT_UPDATE_INTERVAL_MS = int(os.getenv("RDS_DEFAULT_INTERVAL_MS", "500"))
+MIN_UPDATE_INTERVAL_MS = 100
+MAX_UPDATE_INTERVAL_MS = 3000
+MAX_FRAME_SIZE = (1280, 720)
+FRAME_FORMAT = "PNG"
+MAX_HEADER_BYTES = 64 * 1024
+MAX_PAYLOAD_BYTES = 8 * 1024 * 1024
+
+# Local storage
+SAVE_DIR = os.getenv("RDS_SAVE_DIR", "screenshots")
